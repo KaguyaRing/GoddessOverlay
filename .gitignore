@@ -1,0 +1,19 @@
+# Build output
+/build/
+/bin/
+*.obj
+*.pdb
+*.exp
+*.lib
+*.iobj
+*.ipdb
+*.dll
+*.exe
+
+# IDE
+.vs/
+*.user
+
+# Crash dumps / logs
+*.dmp
+*.log
