@@ -12,15 +12,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
       - name: Configure
-        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
-        run: cmake --build build --config Release
+        run: cmake --build build
 
       - name: Verify artifacts
         shell: pwsh
         run: |
-          if (-not (Test-Path build/bin/Release/GoddessOverlay.dll)) { throw "missing GoddessOverlay.dll" }
-          if (-not (Test-Path build/bin/Release/GoddessInjector.exe)) { throw "missing GoddessInjector.exe" }
-          Get-ChildItem build/bin/Release | Select-Object Name, Length
+          if (-not (Test-Path build/bin/GoddessOverlay.dll)) { throw "missing GoddessOverlay.dll" }
+          if (-not (Test-Path build/bin/GoddessInjector.exe)) { throw "missing GoddessInjector.exe" }
+          Get-ChildItem build/bin | Select-Object Name, Length
